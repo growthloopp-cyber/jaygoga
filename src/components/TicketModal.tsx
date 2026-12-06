@@ -27,21 +27,21 @@ export function TicketModal({ ticket, onClose }: TicketModalProps) {
       aria-modal="true"
       aria-label="Boarding Pass Ticket"
     >
-      <div className="w-full max-w-2xl rounded-xl border border-[#D4AF37]/40 bg-[#FAF7F0] text-[#09090B] overflow-hidden my-8">
+      <div className="w-full max-w-2xl rounded-3xl border border-[#C9B294]/40 bg-[#F4EFEA] text-[#161310] overflow-hidden my-8">
         {/* Header */}
-        <div className="bg-[#09090B] text-[#FAF7F0] px-6 py-5 border-b-2 border-[#D4AF37] flex items-center justify-between gap-4">
+        <div className="bg-[#161310] text-[#F4EFEA] px-6 py-5 border-b border-[#C9B294]/35 flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-widest text-[#D4AF37]">
+            <p className="text-xs text-[#C9B294] font-medium">
               {ticket.company?.companyName || 'Jay Goga Travels'}
             </p>
-            <h3 className="font-display text-2xl font-bold text-[#FAF7F0]">
+            <h3 className="font-display text-2xl font-bold text-[#F4EFEA]">
               Sleeper Boarding Pass
             </h3>
           </div>
           <div className="flex items-center gap-4">
             <div className="text-right">
-              <p className="text-[11px] text-[#FAF7F0]/60">PNR Number</p>
-              <p className="font-mono-tabular text-lg font-bold text-[#D4AF37]" data-testid="ticket-pnr">
+              <p className="text-[11px] text-[#A69B8F]">PNR Number</p>
+              <p className="font-mono-tabular text-lg font-bold text-[#C9B294]" data-testid="ticket-pnr">
                 {ticket.booking.pnr}
               </p>
             </div>
@@ -145,7 +145,7 @@ export function TicketModal({ ticket, onClose }: TicketModalProps) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#09090B]/20 text-sm font-medium hover:bg-[#09090B]/5 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#161310]/20 text-sm font-medium hover:bg-[#161310]/5 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Printer className="w-4 h-4" />
                 Print
@@ -153,7 +153,7 @@ export function TicketModal({ ticket, onClose }: TicketModalProps) {
               <button
                 type="button"
                 onClick={() => downloadTicketPdf(ticket)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#09090B] text-[#D4AF37] text-sm font-semibold hover:bg-[#18181D] cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#161310] text-[#C9B294] text-sm font-semibold hover:bg-[#241E19] cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Download className="w-4 h-4" />
                 Download PDF

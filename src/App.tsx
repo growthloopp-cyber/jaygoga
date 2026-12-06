@@ -51,7 +51,7 @@ export default function App() {
   const [authToken, setAuthToken] = useState<string | null>(null);
   const [actor, setActor] = useState<SessionActor | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [authInitialTab, setAuthInitialTab] = useState<'customer' | 'staff'>('customer');
+  const [authInitialTab, setAuthInitialTab] = useState<'customer' | 'staff' | 'admin'>('customer');
   const [activeTicket, setActiveTicket] = useState<TicketBundle | null>(null);
 
   const t = TRANSLATIONS[language];
@@ -108,7 +108,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
-  const handleOpenAuth = (tab: 'customer' | 'staff' = 'customer') => {
+  const handleOpenAuth = (tab: 'customer' | 'staff' | 'admin' = 'customer') => {
     setAuthInitialTab(tab);
     setAuthModalOpen(true);
   };
@@ -127,26 +127,26 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#09090B] text-[#FAF7F0] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#12100E] text-[#F4EFEA] overflow-x-hidden">
       {/* 1. TOP NAVIGATION BAR (Strict 3-Zone Contract) */}
-      <header className="sticky top-0 z-40 border-b border-[#D4AF37]/20 bg-[#09090B]/95">
+      <header className="sticky top-0 z-40 border-b border-[#EAE0D5]/10 bg-[#12100E]/95">
         <div className="mx-auto max-w-7xl px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => navigateView('home')}
-            className="font-display text-lg sm:text-2xl font-bold tracking-tight gold-gradient-text whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#F4EFEA] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {settings?.companyName || 'Jay Goga Travels'}
           </button>
 
           {/* Zone 2: 5 concise single-line text links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#FAF7F0]/80">
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#A69B8F]">
             <button
               type="button"
               onClick={() => navigateView('home')}
-              className={`hover:text-[#D4AF37] whitespace-nowrap shrink-0 cursor-pointer ${
-                view === 'home' || view === 'booking' ? 'text-[#D4AF37]' : ''
+              className={`hover:text-[#F4EFEA] whitespace-nowrap shrink-0 cursor-pointer ${
+                view === 'home' || view === 'booking' ? 'text-[#C9B294] font-semibold' : ''
               }`}
             >
               {t.navBookBus}
@@ -154,15 +154,15 @@ export default function App() {
             <a
               href="#routes-section"
               onClick={() => setView('home')}
-              className="hover:text-[#D4AF37] whitespace-nowrap shrink-0"
+              className="hover:text-[#F4EFEA] whitespace-nowrap shrink-0"
             >
               {t.navRoutes}
             </a>
             <button
               type="button"
               onClick={() => navigateView('track')}
-              className={`hover:text-[#D4AF37] whitespace-nowrap shrink-0 cursor-pointer ${
-                view === 'track' ? 'text-[#D4AF37]' : ''
+              className={`hover:text-[#F4EFEA] whitespace-nowrap shrink-0 cursor-pointer ${
+                view === 'track' ? 'text-[#C9B294] font-semibold' : ''
               }`}
             >
               {t.navTrackPnr}
@@ -170,8 +170,8 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateView('counter')}
-              className={`hover:text-[#D4AF37] whitespace-nowrap shrink-0 cursor-pointer ${
-                view === 'counter' ? 'text-[#D4AF37]' : ''
+              className={`hover:text-[#F4EFEA] whitespace-nowrap shrink-0 cursor-pointer ${
+                view === 'counter' ? 'text-[#C9B294] font-semibold' : ''
               }`}
             >
               {t.navCounter}
@@ -179,8 +179,8 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateView('admin')}
-              className={`hover:text-[#D4AF37] whitespace-nowrap shrink-0 cursor-pointer ${
-                view === 'admin' ? 'text-[#D4AF37]' : ''
+              className={`hover:text-[#F4EFEA] whitespace-nowrap shrink-0 cursor-pointer ${
+                view === 'admin' ? 'text-[#C9B294] font-semibold' : ''
               }`}
             >
               {t.navAdmin}
@@ -194,16 +194,16 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateView('track')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/40 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#D4AF37] hover:bg-[#D4AF37]/10 whitespace-nowrap shrink-0 cursor-pointer max-w-[140px] sm:max-w-none"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C9B294]/35 bg-[#1B1714] px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-[#F4EFEA] hover:border-[#C9B294] whitespace-nowrap shrink-0 cursor-pointer max-w-[145px] sm:max-w-none"
                 >
-                  <User className="w-3.5 h-3.5 shrink-0" />
+                  <User className="w-3.5 h-3.5 text-[#C9B294] shrink-0" />
                   <span className="truncate">{actor.fullName || t.myAccount}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleLogout}
                   aria-label="Sign out"
-                  className="p-1.5 sm:p-2 rounded-lg text-[#FAF7F0]/60 hover:text-[#FAF7F0] shrink-0 cursor-pointer"
+                  className="p-1.5 sm:p-2 rounded-full text-[#A69B8F] hover:text-[#F4EFEA] shrink-0 cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -212,7 +212,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleOpenAuth('customer')}
-                className="rounded-lg bg-[#D4AF37] text-[#09090B] px-3.5 sm:px-4 py-2 text-xs font-bold hover:bg-[#E8C86B] whitespace-nowrap shrink-0 cursor-pointer"
+                className="rounded-full bg-[#C9B294] text-[#161310] px-4 sm:px-5 py-2 text-xs font-semibold hover:bg-[#D8C3A6] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {t.signIn}
               </button>
@@ -238,6 +238,7 @@ export default function App() {
             onSearchParamsChange={setSearchParams}
             onExecuteSearch={executeSearch}
             onSelectTrip={handleSelectTrip}
+            onOpenTrack={() => navigateView('track')}
           />
         )}
 
@@ -282,18 +283,23 @@ export default function App() {
             authToken={authToken}
             actor={actor}
             settings={settings}
-            onOpenAuth={() => handleOpenAuth('customer')}
+            onOpenAuth={() => handleOpenAuth('admin')}
+            onAuthenticated={(token, nextActor) => {
+              setAuthToken(token);
+              setActor(nextActor);
+            }}
+            onLogout={handleLogout}
             onViewTicket={(ticket) => setActiveTicket(ticket)}
             onSettingsUpdated={loadBootstrap}
           />
         )}
       </main>
 
-      {/* 13. QUIET FOOTER WITH POLICIES & SOCIAL LINKS */}
-      <footer className="border-t border-white/10 bg-[#070709] text-xs text-[#FAF7F0]/65 pb-20 md:pb-0">
+      {/* QUIET FOOTER */}
+      <footer className="border-t border-[#EAE0D5]/10 bg-[#0E0C0A] text-xs text-[#A69B8F] pb-24 md:pb-0">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-2">
-            <p className="font-display text-xl font-bold text-[#D4AF37]">
+            <p className="font-display text-lg font-bold text-[#F4EFEA]">
               {settings?.companyName || 'Jay Goga Travels'}
             </p>
             <p className="leading-relaxed">
@@ -301,79 +307,81 @@ export default function App() {
             </p>
           </div>
           <div className="space-y-2">
-            <p className="font-semibold text-[#FAF7F0]">Policies & Boarding</p>
+            <p className="font-semibold text-[#F4EFEA]">Policies & Boarding</p>
             <p className="leading-relaxed">
               {settings?.cmsContent?.cancellationPolicy}
             </p>
             <p className="leading-relaxed">{settings?.cmsContent?.luggagePolicy}</p>
           </div>
           <div className="space-y-2">
-            <p className="font-semibold text-[#FAF7F0]">Navigation & Links</p>
+            <p className="font-semibold text-[#F4EFEA]">Navigation & Links</p>
             <div className="flex flex-wrap gap-4">
-              <button type="button" onClick={() => setView('home')} className="hover:text-[#D4AF37] cursor-pointer">
+              <button type="button" onClick={() => navigateView('home')} className="hover:text-[#C9B294] cursor-pointer">
                 Book Sleeper Bus
               </button>
-              <button type="button" onClick={() => setView('track')} className="hover:text-[#D4AF37] cursor-pointer">
+              <button type="button" onClick={() => navigateView('track')} className="hover:text-[#C9B294] cursor-pointer">
                 Track PNR
               </button>
-              <button type="button" onClick={() => setView('counter')} className="hover:text-[#D4AF37] cursor-pointer">
+              <button type="button" onClick={() => navigateView('counter')} className="hover:text-[#C9B294] cursor-pointer">
                 Counter Portal
               </button>
-              <button type="button" onClick={() => setView('admin')} className="hover:text-[#D4AF37] cursor-pointer">
+              <button type="button" onClick={() => navigateView('admin')} className="hover:text-[#C9B294] cursor-pointer">
                 Admin Dashboard
               </button>
             </div>
-            <p className="pt-2 text-[11px] text-[#FAF7F0]/45">
+            <p className="pt-2 text-[11px] text-[#A69B8F]/70">
               © {new Date().getFullYear()} {settings?.companyName || 'Jay Goga Travels'}. All rights reserved.
             </p>
           </div>
         </div>
       </footer>
 
-      {/* MOBILE THUMB-ZONE BOTTOM DOCK (<=15% combined viewport sticky cap) */}
+      {/* FLOATING PILL BOTTOM DOCK FOR MOBILE (<=15% viewport height cap) */}
       <nav
         aria-label="Mobile navigation"
         data-testid="mobile-thumb-dock"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-14 mobile-thumb-dock border-t border-[#D4AF37]/25 grid grid-cols-4 items-center px-1"
+        className="md:hidden fixed bottom-3 left-3 right-3 z-40 h-14 rounded-full mobile-thumb-dock border border-[#EAE0D5]/12 grid grid-cols-4 items-center px-1.5 gap-1"
       >
         <button
           type="button"
           onClick={() => navigateView('home')}
-          className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-lg text-[10px] font-medium cursor-pointer ${
-            view === 'home' || view === 'booking' ? 'text-[#D4AF37]' : 'text-[#FAF7F0]/70'
+          className={`min-h-[42px] flex items-center justify-center gap-1.5 rounded-full text-[11px] font-medium cursor-pointer ${
+            view === 'home' || view === 'booking'
+              ? 'bg-[#362E27] text-[#F4EFEA]'
+              : 'text-[#A69B8F]'
           }`}
         >
-          <Bus className="w-4 h-4" />
-          <span>Book</span>
+          <Bus className="w-4 h-4 shrink-0" />
+          <span>Home</span>
         </button>
         <button
           type="button"
           onClick={() => navigateView('track')}
-          className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-lg text-[10px] font-medium cursor-pointer ${
-            view === 'track' ? 'text-[#D4AF37]' : 'text-[#FAF7F0]/70'
+          className={`min-h-[42px] flex items-center justify-center gap-1.5 rounded-full text-[11px] font-medium cursor-pointer ${
+            view === 'track' ? 'bg-[#362E27] text-[#F4EFEA]' : 'text-[#A69B8F]'
           }`}
         >
-          <Navigation className="w-4 h-4" />
+          <Navigation className="w-4 h-4 shrink-0" />
           <span>Track</span>
         </button>
         <button
           type="button"
           onClick={() => navigateView('counter')}
-          className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-lg text-[10px] font-medium cursor-pointer ${
-            view === 'counter' ? 'text-[#D4AF37]' : 'text-[#FAF7F0]/70'
+          className={`min-h-[42px] flex items-center justify-center gap-1.5 rounded-full text-[11px] font-medium cursor-pointer ${
+            view === 'counter' ? 'bg-[#362E27] text-[#F4EFEA]' : 'text-[#A69B8F]'
           }`}
         >
-          <Ticket className="w-4 h-4" />
+          <Ticket className="w-4 h-4 shrink-0" />
           <span>Counter</span>
         </button>
         <button
           type="button"
           onClick={() => navigateView('admin')}
-          className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-lg text-[10px] font-medium cursor-pointer ${
-            view === 'admin' ? 'text-[#D4AF37]' : 'text-[#FAF7F0]/70'
+          className={`min-h-[42px] flex items-center justify-center gap-1.5 rounded-full text-[11px] font-medium cursor-pointer ${
+            view === 'admin' ? 'bg-[#362E27] text-[#F4EFEA]' : 'text-[#A69B8F]'
           }`}
         >
-          <Shield className="w-4 h-4" />
+          <Shield className="w-4 h-4 shrink-0" />
           <span>Admin</span>
         </button>
       </nav>

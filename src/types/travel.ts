@@ -193,5 +193,5 @@ export interface SessionActor {
   phone: string;
   fullName: string;
   role: 'customer' | 'counter_staff' | 'admin';
-  authProvider: 'firebase' | 'otp' | 'staff_passcode';
+  authProvider: 'firebase' | 'otp' | 'staff_passcode' | 'admin_password';
 }

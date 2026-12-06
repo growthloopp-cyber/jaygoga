@@ -9,7 +9,7 @@ const SESSION_SECRET =
   process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
 const INITIAL_ADMIN_EMAIL = (
-  process.env.ADMIN_EMAIL || 'rubifunded@gmail.com'
+  process.env.ADMIN_EMAIL || 'admin@jaygoga.com'
 ).toLowerCase();
 
 export interface SessionActor {
@@ -21,7 +21,7 @@ export interface SessionActor {
   phone: string;
   fullName: string;
   role: 'customer' | 'counter_staff' | 'admin';
-  authProvider: 'firebase' | 'otp' | 'staff_passcode';
+  authProvider: 'firebase' | 'otp' | 'staff_passcode' | 'admin_password';
 }
 
 export interface AuthRequest extends Request {

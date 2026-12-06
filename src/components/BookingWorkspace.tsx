@@ -344,39 +344,39 @@ export function BookingWorkspace({
   return (
     <section className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EAE0D5]/10 pb-5">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
           <button
             type="button"
             onClick={onBack}
-            className="self-start inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg border border-white/15 text-sm text-[#FAF7F0] hover:border-[#D4AF37] cursor-pointer whitespace-nowrap shrink-0"
+            className="self-start inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-full border border-[#EAE0D5]/15 bg-[#1B1714] text-xs font-medium text-[#F4EFEA] hover:border-[#C9B294] cursor-pointer whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-4 h-4 shrink-0" />
             Back to Buses
           </button>
           <div>
-            <p className="text-xs text-[#D4AF37] font-mono-tabular">
+            <p className="text-xs text-[#C9B294] font-mono-tabular">
               {trip.tripCode} · {trip.journeyDate} · {trip.departureTime} – {trip.arrivalTime}
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#FAF7F0]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F4EFEA]">
               {trip.route.origin} to {trip.route.destination}
             </h2>
-            <p className="text-xs text-[#FAF7F0]/65">
+            <p className="text-xs text-[#A69B8F]">
               {trip.bus.name} · {trip.bus.coachType} · {trip.bus.amenities.join(' · ')}
             </p>
           </div>
         </div>
 
         {/* Switch between Sleeper Berths & Live Bus Tracking */}
-        <div className="w-full sm:w-auto inline-flex items-center gap-1 rounded-lg border border-[#D4AF37]/30 gold-bevel-panel p-1">
+        <div className="w-full sm:w-auto inline-flex items-center gap-1 rounded-full border border-[#EAE0D5]/12 bg-[#1B1714] p-1">
           <button
             type="button"
             onClick={() => setWorkspaceView('berths')}
             data-testid="tab-sleeper-berths"
-            className={`flex-1 sm:flex-initial min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold cursor-pointer whitespace-nowrap ${
+            className={`flex-1 sm:flex-initial min-h-[40px] inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap ${
               workspaceView === 'berths'
-                ? 'bg-[#D4AF37] text-[#09090B]'
-                : 'text-[#FAF7F0]/75 hover:text-[#FAF7F0]'
+                ? 'bg-[#C9B294] text-[#161310]'
+                : 'text-[#A69B8F] hover:text-[#F4EFEA]'
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
@@ -386,10 +386,10 @@ export function BookingWorkspace({
             type="button"
             onClick={() => setWorkspaceView('tracking')}
             data-testid="tab-live-tracking"
-            className={`flex-1 sm:flex-initial min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold cursor-pointer whitespace-nowrap ${
+            className={`flex-1 sm:flex-initial min-h-[40px] inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap ${
               workspaceView === 'tracking'
-                ? 'bg-[#D4AF37] text-[#09090B]'
-                : 'text-[#FAF7F0]/75 hover:text-[#FAF7F0]'
+                ? 'bg-[#C9B294] text-[#161310]'
+                : 'text-[#A69B8F] hover:text-[#F4EFEA]'
             }`}
           >
             <Navigation className="w-3.5 h-3.5" />
@@ -399,7 +399,7 @@ export function BookingWorkspace({
       </div>
 
       {error && (
-        <div className="rounded-lg border border-red-500/40 bg-red-950/50 px-4 py-3 text-sm text-red-200">
+        <div className="rounded-2xl border border-red-500/40 bg-red-950/50 px-4 py-3 text-sm text-red-200">
           {error}
         </div>
       )}
@@ -408,7 +408,7 @@ export function BookingWorkspace({
         {/* Left: Berth Map or Live GPS Tracker */}
         <div className="space-y-4">
           {loading ? (
-            <div className="h-96 rounded-xl border border-white/10 bg-[#141418] flex items-center justify-center text-sm text-[#FAF7F0]/60">
+            <div className="h-96 rounded-2xl border border-[#EAE0D5]/10 bg-[#1B1714] flex items-center justify-center text-sm text-[#A69B8F]">
               Loading live sleeper berth availability...
             </div>
           ) : workspaceView === 'tracking' ? (
@@ -432,7 +432,7 @@ export function BookingWorkspace({
         {/* Right: Passenger & Checkout Form */}
         <form
           onSubmit={handleInitiateBooking}
-          className="rounded-xl border border-[#D4AF37]/30 bg-[#FAF7F0] text-[#09090B] p-5 sm:p-6 space-y-5"
+          className="rounded-3xl border border-[#C9B294]/30 bg-[#F4EFEA] text-[#161310] p-5 sm:p-6 space-y-5"
         >
           <div className="border-b border-[#09090B]/10 pb-3">
             <h3 className="font-display text-2xl font-bold">{t.passengerDetails}</h3>
@@ -688,7 +688,7 @@ export function BookingWorkspace({
           <button
             type="submit"
             disabled={submitting || passengers.length === 0}
-            className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#09090B] berth-pod-3d text-[#D4AF37] py-3.5 px-6 text-sm font-semibold hover:bg-[#1A1A22] disabled:opacity-50 cursor-pointer"
+            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#161310] text-[#C9B294] py-3.5 px-6 text-sm font-semibold hover:bg-[#241E19] disabled:opacity-50 cursor-pointer"
           >
             <CreditCard className="w-4 h-4" />
             {submitting ? 'Processing Reservation...' : `${t.payOnline} · Rs. ${breakdown.total}`}

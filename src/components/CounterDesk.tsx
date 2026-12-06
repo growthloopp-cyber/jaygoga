@@ -217,20 +217,20 @@ export function CounterDesk({
   if (!isAuthorized) {
     return (
       <section className="mx-auto max-w-2xl px-4 py-16 text-center space-y-5">
-        <div className="rounded-xl border border-[#D4AF37]/35 bg-[#141418] p-8 space-y-4">
-          <p className="text-xs uppercase tracking-widest text-[#D4AF37]">
+        <div className="rounded-3xl border border-[#C9B294]/25 bg-[#1B1714] p-8 space-y-4">
+          <p className="text-xs text-[#C9B294] font-medium">
             Protected Counter Operations
           </p>
-          <h2 className="font-display text-3xl font-bold text-[#FAF7F0]">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F4EFEA]">
             Counter Staff Sign-In Required
           </h2>
-          <p className="text-sm text-[#FAF7F0]/70">
+          <p className="text-sm text-[#A69B8F]">
             Physical counter reservations, cash collections, and ticket cancellations update the live central sleeper inventory and require counter staff or administrator credentials.
           </p>
           <button
             type="button"
             onClick={onOpenAuth}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] text-[#09090B] px-6 py-3 text-sm font-semibold hover:bg-[#E8C86B] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#C9B294] text-[#161310] px-6 py-3 text-sm font-semibold hover:bg-[#D8C3A6] cursor-pointer"
           >
             Sign In as Counter Staff
           </button>
@@ -241,12 +241,12 @@ export function CounterDesk({
 
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 py-8 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EAE0D5]/10 pb-5">
         <div>
-          <p className="text-xs text-[#D4AF37]">
+          <p className="text-xs text-[#C9B294]">
             {actor?.fullName} · {actor?.role.toUpperCase()}
           </p>
-          <h2 className="font-display text-3xl font-bold text-[#FAF7F0]">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F4EFEA]">
             Counter & Cash Reservation Desk
           </h2>
         </div>
@@ -256,7 +256,7 @@ export function CounterDesk({
             aria-label="Active Booking Counter"
             value={selectedCounterId}
             onChange={(e) => setSelectedCounterId(e.target.value)}
-            className="rounded-lg border border-white/15 bg-[#141418] px-3 py-2 text-xs text-[#FAF7F0]"
+            className="rounded-xl border border-[#EAE0D5]/12 bg-[#1B1714] px-3 py-2 text-xs text-[#F4EFEA]"
           >
             {countersList.map((c) => (
               <option key={c.id} value={c.id}>
@@ -265,12 +265,12 @@ export function CounterDesk({
             ))}
           </select>
 
-          <div className="flex gap-1 p-1 rounded-lg bg-[#141418] border border-white/10">
+          <div className="flex gap-1 p-1 rounded-full bg-[#1B1714] border border-[#EAE0D5]/10">
             <button
               type="button"
               onClick={() => setActiveTab('new')}
-              className={`px-4 py-1.5 text-xs font-semibold rounded-md cursor-pointer ${
-                activeTab === 'new' ? 'bg-[#D4AF37] text-[#09090B]' : 'text-[#FAF7F0]/75'
+              className={`px-4 py-1.5 text-xs font-semibold rounded-full cursor-pointer ${
+                activeTab === 'new' ? 'bg-[#C9B294] text-[#161310]' : 'text-[#A69B8F]'
               }`}
             >
               New Cash / Counter Booking
@@ -278,8 +278,8 @@ export function CounterDesk({
             <button
               type="button"
               onClick={() => setActiveTab('search')}
-              className={`px-4 py-1.5 text-xs font-semibold rounded-md cursor-pointer ${
-                activeTab === 'search' ? 'bg-[#D4AF37] text-[#09090B]' : 'text-[#FAF7F0]/75'
+              className={`px-4 py-1.5 text-xs font-semibold rounded-full cursor-pointer ${
+                activeTab === 'search' ? 'bg-[#C9B294] text-[#161310]' : 'text-[#A69B8F]'
               }`}
             >
               Search & Cancel Tickets
@@ -302,12 +302,12 @@ export function CounterDesk({
       {activeTab === 'new' ? (
         <div className="space-y-6">
           {/* Search Bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 rounded-xl border border-white/10 bg-[#141418] p-4">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 rounded-2xl border border-[#EAE0D5]/10 bg-[#1B1714] p-4">
             <select
               aria-label="Counter search origin"
               value={origin}
               onChange={(e) => setOrigin(e.target.value)}
-              className="rounded-lg border border-white/15 bg-[#09090B] px-3 py-2.5 text-sm text-[#FAF7F0]"
+              className="rounded-xl border border-[#EAE0D5]/12 bg-[#12100E] px-3 py-2.5 text-sm text-[#F4EFEA]"
             >
               <option value="">All Origins</option>
               {cities.map((c) => (
@@ -320,7 +320,7 @@ export function CounterDesk({
               aria-label="Counter search destination"
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
-              className="rounded-lg border border-white/15 bg-[#09090B] px-3 py-2.5 text-sm text-[#FAF7F0]"
+              className="rounded-xl border border-[#EAE0D5]/12 bg-[#12100E] px-3 py-2.5 text-sm text-[#F4EFEA]"
             >
               <option value="">All Destinations</option>
               {cities.map((c) => (
@@ -334,12 +334,12 @@ export function CounterDesk({
               aria-label="Counter journey date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="rounded-lg border border-white/15 bg-[#09090B] px-3 py-2.5 text-sm text-[#FAF7F0]"
+              className="rounded-xl border border-[#EAE0D5]/12 bg-[#12100E] px-3 py-2.5 text-sm text-[#F4EFEA]"
             />
             <button
               type="button"
               onClick={handleSearchTrips}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#D4AF37] text-[#09090B] px-4 py-2.5 text-sm font-semibold hover:bg-[#E8C86B] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C9B294] text-[#161310] px-4 py-2.5 text-sm font-semibold hover:bg-[#D8C3A6] cursor-pointer"
             >
               <Search className="w-4 h-4" />
               Find Departures
@@ -353,20 +353,20 @@ export function CounterDesk({
                 key={t.id}
                 type="button"
                 onClick={() => handleSelectTrip(t)}
-                className={`text-left rounded-xl border p-4 cursor-pointer ${
+                className={`text-left rounded-2xl border p-4 cursor-pointer ${
                   selectedTrip?.id === t.id
-                    ? 'border-[#D4AF37] bg-[#1C1A12]'
-                    : 'border-white/10 bg-[#141418] hover:border-white/30'
+                    ? 'border-[#C9B294] bg-[#26201B]'
+                    : 'border-[#EAE0D5]/10 bg-[#1B1714] hover:border-[#C9B294]/40'
                 }`}
               >
-                <div className="flex justify-between text-xs text-[#D4AF37] font-mono-tabular">
+                <div className="flex justify-between text-xs text-[#C9B294] font-mono-tabular">
                   <span>{t.tripCode}</span>
                   <span>{t.availableBerthCount} berths left</span>
                 </div>
-                <div className="mt-1 font-semibold text-[#FAF7F0]">
+                <div className="mt-1 font-semibold text-[#F4EFEA]">
                   {t.route.origin} → {t.route.destination}
                 </div>
-                <div className="mt-1 text-xs text-[#FAF7F0]/65 font-mono-tabular">
+                <div className="mt-1 text-xs text-[#A69B8F] font-mono-tabular">
                   {t.departureTime} – {t.arrivalTime} · {t.bus.coachType} · Rs.{t.startingFare}+
                 </div>
               </button>
@@ -561,19 +561,19 @@ export function CounterDesk({
               value={ticketQuery}
               onChange={(e) => setTicketQuery(e.target.value)}
               placeholder="Search by PNR, mobile number, or passenger name"
-              className="flex-1 rounded-lg border border-white/15 bg-[#141418] px-4 py-2.5 text-sm text-[#FAF7F0]"
+              className="flex-1 rounded-xl border border-[#EAE0D5]/12 bg-[#1B1714] px-4 py-2.5 text-sm text-[#F4EFEA]"
             />
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-lg bg-[#D4AF37] text-[#09090B] text-sm font-semibold cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-[#C9B294] text-[#161310] text-sm font-semibold cursor-pointer"
             >
               Search Tickets
             </button>
           </form>
 
-          <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#141418]">
+          <div className="overflow-x-auto rounded-2xl border border-[#EAE0D5]/10 bg-[#1B1714]">
             <table className="w-full text-sm text-left">
-              <thead className="bg-white/5 text-xs text-[#FAF7F0]/65">
+              <thead className="bg-white/5 text-xs text-[#A69B8F]">
                 <tr>
                   <th className="py-3 px-4">PNR</th>
                   <th className="py-3 px-4">Customer</th>
@@ -585,10 +585,10 @@ export function CounterDesk({
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10">
+              <tbody className="divide-y divide-[#EAE0D5]/10">
                 {(searchResults.length > 0 ? searchResults : recentBookings).map((t) => (
                   <tr key={t.booking.id} className="hover:bg-white/[0.02]">
-                    <td className="py-3 px-4 font-mono-tabular font-semibold text-[#D4AF37]">
+                    <td className="py-3 px-4 font-mono-tabular font-semibold text-[#C9B294]">
                       {t.booking.pnr}
                     </td>
                     <td className="py-3 px-4">

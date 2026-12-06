@@ -1,5 +1,6 @@
 import { eq } from 'drizzle-orm';
 import { db } from './index.ts';
+import { hashSecret } from '../middleware/auth.ts';
 import {
   berthLayouts,
   berths,
@@ -530,6 +531,16 @@ async function runSeed(): Promise<void> {
     .returning();
 
   await db.insert(staff).values([
+    {
+      counterId: null,
+      staffCode: 'ADM-001',
+      name: 'Jay Goga Admin',
+      phone: '',
+      email: (process.env.ADMIN_EMAIL || 'admin@jaygoga.com').toLowerCase(),
+      role: 'admin',
+      passcodeHash: hashSecret(process.env.ADMIN_PASSWORD || 'Admin@1234'),
+      isActive: true,
+    },
     {
       counterId: cntAmd.id,
       staffCode: 'STF-101',

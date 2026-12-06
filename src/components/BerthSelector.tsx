@@ -27,18 +27,18 @@ export function BerthSelector({
     for (let r = 0; r <= maxRow; r++) rows.push(r);
 
     return (
-      <div className="luxury-surface-3d rounded-xl border border-[#D4AF37]/25 p-4 sm:p-5">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+      <div className="luxury-surface-3d rounded-2xl border border-[#C9B294]/25 p-4 sm:p-5">
+        <div className="flex items-center justify-between border-b border-[#EAE0D5]/10 pb-3 mb-4">
           <div>
-            <h4 className="text-sm font-semibold tracking-wide text-[#FAF7F0]">
+            <h4 className="text-sm font-semibold tracking-wide text-[#F4EFEA]">
               {deck === 'lower' ? t.lowerDeck : t.upperDeck}
             </h4>
-            <p className="text-xs text-[#FAF7F0]/60">
+            <p className="text-xs text-[#A69B8F]">
               {deckBerths.filter((b) => b.liveStatus === 'available' || b.liveStatus === 'locked_by_me').length} /{' '}
               {deckBerths.filter((b) => b.liveStatus !== 'disabled').length} {t.available}
             </p>
           </div>
-          <div className="text-xs font-mono-tabular text-[#D4AF37]">
+          <div className="text-xs font-mono-tabular text-[#C9B294]">
             {deck === 'lower' ? 'FRONT CABIN · DRIVER' : 'UPPER SLEEPER BAY'}
           </div>
         </div>
@@ -83,27 +83,27 @@ export function BerthSelector({
     const clickable = !isBooked && !isDisabled && !isLockedOther;
 
     let styleClass =
-      'bg-[#FAF7F0] text-[#09090B] border-[#D4AF37]/40 hover:border-[#D4AF37] hover:bg-[#F3EDE0]';
+      'bg-[#F4EFEA] text-[#161310] border-[#C9B294]/45 hover:border-[#C9B294] hover:bg-[#EAE0D5]';
     let statusTag = `Rs.${b.fare}`;
 
     if (isSelected || isLockedMe) {
       styleClass =
-        'bg-[#D4AF37] text-[#09090B] border-[#F5E199] ring-2 ring-[#D4AF37]/40';
+        'bg-[#C9B294] text-[#161310] border-[#F3E4CE] ring-2 ring-[#C9B294]/45';
     } else if (isBooked) {
       styleClass =
-        'bg-[#1D1D24] text-[#FAF7F0]/35 border-white/10 cursor-not-allowed';
+        'bg-[#25201B] text-[#A69B8F]/55 border-[#EAE0D5]/10 cursor-not-allowed';
       statusTag = b.genderBooked === 'female' ? 'Booked (F)' : 'Booked';
     } else if (isLockedOther) {
       styleClass =
-        'bg-[#2A2212] text-[#E8C86B]/70 border-[#D4AF37]/30 cursor-not-allowed';
+        'bg-[#33291F] text-[#D8C3A6]/80 border-[#C9B294]/30 cursor-not-allowed';
       statusTag = 'Locked';
     } else if (isDisabled) {
       styleClass =
-        'bg-[#16161B] text-[#FAF7F0]/25 border-white/5 cursor-not-allowed';
+        'bg-[#181411] text-[#A69B8F]/35 border-[#EAE0D5]/5 cursor-not-allowed';
       statusTag = 'N/A';
     } else if (b.ladiesReserved) {
       styleClass =
-        'bg-[#3A1B2E] text-[#FDE8F2] border-[#EC4899]/50 hover:border-[#EC4899]';
+        'bg-[#3A1E2A] text-[#FDE8F2] border-[#EC4899]/50 hover:border-[#EC4899]';
     }
 
     return (
@@ -141,45 +141,45 @@ export function BerthSelector({
   return (
     <div className="space-y-4">
       {/* Legend + Lock Status */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 bg-[#141418] px-4 py-3 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#EAE0D5]/10 bg-[#1B1714] px-4 py-3 text-xs">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="inline-flex items-center gap-1.5 text-[#FAF7F0]">
-            <span className="w-3.5 h-3.5 rounded-xs bg-[#FAF7F0] border border-[#D4AF37]/60" />
+          <span className="inline-flex items-center gap-1.5 text-[#F4EFEA]">
+            <span className="w-3.5 h-3.5 rounded-xs bg-[#F4EFEA] border border-[#C9B294]/60" />
             {t.available}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#FAF7F0]">
-            <span className="w-3.5 h-3.5 rounded-xs bg-[#D4AF37]" />
+          <span className="inline-flex items-center gap-1.5 text-[#F4EFEA]">
+            <span className="w-3.5 h-3.5 rounded-xs bg-[#C9B294]" />
             {t.selected}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#FAF7F0]/70">
-            <span className="w-3.5 h-3.5 rounded-xs bg-[#1D1D24] border border-white/20" />
+          <span className="inline-flex items-center gap-1.5 text-[#A69B8F]">
+            <span className="w-3.5 h-3.5 rounded-xs bg-[#25201B] border border-[#EAE0D5]/20" />
             {t.booked}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#E8C86B]">
-            <span className="w-3.5 h-3.5 rounded-xs bg-[#2A2212] border border-[#D4AF37]/40" />
+          <span className="inline-flex items-center gap-1.5 text-[#D8C3A6]">
+            <span className="w-3.5 h-3.5 rounded-xs bg-[#33291F] border border-[#C9B294]/40" />
             {t.locked}
           </span>
           <span className="inline-flex items-center gap-1.5 text-pink-200">
-            <span className="w-3.5 h-3.5 rounded-xs bg-[#3A1B2E] border border-[#EC4899]/50" />
+            <span className="w-3.5 h-3.5 rounded-xs bg-[#3A1E2A] border border-[#EC4899]/50" />
             {t.ladiesOnly}
           </span>
         </div>
         {lockExpiresAt && (
-          <div className="font-mono-tabular text-[#E8C86B]">
+          <div className="font-mono-tabular text-[#C9B294]">
             Hold active until {new Date(lockExpiresAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </div>
         )}
       </div>
 
       {/* Mobile Deck Switcher */}
-      <div className="flex lg:hidden gap-2 p-1 rounded-lg bg-[#141418] border border-white/10">
+      <div className="flex lg:hidden gap-2 p-1 rounded-full bg-[#1B1714] border border-[#EAE0D5]/10">
         <button
           type="button"
           onClick={() => setActiveMobileDeck('lower')}
-          className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-md cursor-pointer ${
+          className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-full cursor-pointer ${
             activeMobileDeck === 'lower'
-              ? 'bg-[#D4AF37] text-[#09090B]'
-              : 'text-[#FAF7F0]/70'
+              ? 'bg-[#C9B294] text-[#161310]'
+              : 'text-[#A69B8F]'
           }`}
         >
           {t.lowerDeck}
@@ -187,10 +187,10 @@ export function BerthSelector({
         <button
           type="button"
           onClick={() => setActiveMobileDeck('upper')}
-          className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-md cursor-pointer ${
+          className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-full cursor-pointer ${
             activeMobileDeck === 'upper'
-              ? 'bg-[#D4AF37] text-[#09090B]'
-              : 'text-[#FAF7F0]/70'
+              ? 'bg-[#C9B294] text-[#161310]'
+              : 'text-[#A69B8F]'
           }`}
         >
           {t.upperDeck}

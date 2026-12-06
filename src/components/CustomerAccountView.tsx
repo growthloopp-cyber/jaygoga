@@ -136,12 +136,12 @@ export function CustomerAccountView({
   });
 
   return (
-    <section className="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-8">
+    <section className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-6">
       {/* PNR Lookup Card */}
-      <div className="rounded-xl border border-[#D4AF37]/30 bg-[#141418] p-6 space-y-4">
+      <div className="rounded-3xl border border-[#EAE0D5]/10 bg-[#1B1714] p-6 space-y-4">
         <div>
-          <p className="text-xs uppercase tracking-widest text-[#D4AF37]">Instant Verification</p>
-          <h2 className="font-display text-3xl font-bold text-[#FAF7F0]">
+          <p className="text-xs text-[#C9B294] font-medium">Instant Verification</p>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F4EFEA]">
             Track PNR & Download Ticket
           </h2>
         </div>
@@ -154,7 +154,7 @@ export function CustomerAccountView({
             placeholder="PNR (e.g. JGT4A8K2)"
             value={pnrInput}
             onChange={(e) => setPnrInput(e.target.value.toUpperCase())}
-            className="rounded-lg border border-white/15 bg-[#09090B] px-3.5 py-2.5 text-sm font-mono-tabular text-[#FAF7F0]"
+            className="rounded-xl border border-[#EAE0D5]/12 bg-[#12100E] px-3.5 py-2.5 text-sm font-mono-tabular text-[#F4EFEA]"
           />
           <input
             type="tel"
@@ -163,11 +163,11 @@ export function CustomerAccountView({
             placeholder="10-Digit Mobile Number"
             value={phoneInput}
             onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, '').slice(0, 10))}
-            className="rounded-lg border border-white/15 bg-[#09090B] px-3.5 py-2.5 text-sm font-mono-tabular text-[#FAF7F0]"
+            className="rounded-xl border border-[#EAE0D5]/12 bg-[#12100E] px-3.5 py-2.5 text-sm font-mono-tabular text-[#F4EFEA]"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#D4AF37] text-[#09090B] px-5 py-2.5 text-sm font-semibold hover:bg-[#E8C86B] cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C9B294] text-[#161310] px-5 py-2.5 text-sm font-semibold hover:bg-[#D8C3A6] cursor-pointer"
           >
             <Search className="w-4 h-4" />
             Find Booking
@@ -175,18 +175,18 @@ export function CustomerAccountView({
         </form>
 
         {lookupError && <p className="text-xs text-red-300">{lookupError}</p>}
-        {actionMsg && <p className="text-xs text-[#E8C86B]">{actionMsg}</p>}
+        {actionMsg && <p className="text-xs text-[#C9B294]">{actionMsg}</p>}
 
         {lookupResult && (
-          <div className="rounded-lg border border-[#D4AF37]/40 bg-[#09090B] p-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="rounded-2xl border border-[#C9B294]/35 bg-[#12100E] p-4 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="font-mono-tabular text-sm font-bold text-[#D4AF37]">
+              <p className="font-mono-tabular text-sm font-bold text-[#C9B294]">
                 {lookupResult.booking.pnr} · {lookupResult.booking.status.toUpperCase()}
               </p>
-              <p className="text-base font-semibold text-[#FAF7F0]">
+              <p className="text-base font-semibold text-[#F4EFEA]">
                 {lookupResult.route.origin} → {lookupResult.route.destination}
               </p>
-              <p className="text-xs text-[#FAF7F0]/65 font-mono-tabular">
+              <p className="text-xs text-[#A69B8F] font-mono-tabular">
                 {lookupResult.trip.journeyDate} · {lookupResult.trip.departureTime} · Berths:{' '}
                 {lookupResult.berths.map((b) => b.berthNumber).join(', ')}
               </p>
@@ -195,7 +195,7 @@ export function CustomerAccountView({
               <button
                 type="button"
                 onClick={() => handleToggleTracking(lookupResult)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D4AF37]/50 text-xs font-semibold text-[#E8C86B] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#C9B294]/40 text-xs font-semibold text-[#C9B294] cursor-pointer"
               >
                 <Navigation className="w-3.5 h-3.5" />
                 {trackingTicket?.booking.id === lookupResult.booking.id ? 'Hide GPS Map' : 'Live Bus Tracking'}
@@ -203,14 +203,14 @@ export function CustomerAccountView({
               <button
                 type="button"
                 onClick={() => onViewTicket(lookupResult)}
-                className="px-3.5 py-2 rounded-lg border border-[#D4AF37] text-xs font-semibold text-[#D4AF37] cursor-pointer"
+                className="px-3.5 py-2 rounded-full border border-[#C9B294]/40 text-xs font-semibold text-[#F4EFEA] cursor-pointer"
               >
                 View QR Pass
               </button>
               <button
                 type="button"
                 onClick={() => downloadTicketPdf(lookupResult)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D4AF37] text-[#09090B] text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#C9B294] text-[#161310] text-xs font-semibold cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 PDF
@@ -219,7 +219,7 @@ export function CustomerAccountView({
                 <button
                   type="button"
                   onClick={() => handleRequestCancel(lookupResult)}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-red-500/40 text-xs text-red-300 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-full border border-red-500/40 text-xs text-red-300 cursor-pointer"
                 >
                   <XCircle className="w-3.5 h-3.5" />
                   Cancel
@@ -242,28 +242,28 @@ export function CustomerAccountView({
       </div>
 
       {/* Signed-in Customer Dashboard */}
-      <div className="rounded-xl border border-white/10 bg-[#141418] p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+      <div className="rounded-3xl border border-[#EAE0D5]/10 bg-[#1B1714] p-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EAE0D5]/10 pb-4">
           <div>
-            <h3 className="font-display text-2xl font-bold text-[#FAF7F0]">
+            <h3 className="font-display text-2xl font-bold text-[#F4EFEA]">
               {actor ? `${actor.fullName || 'Traveler'} — My Journeys` : 'Customer Account'}
             </h3>
             {actor && (
-              <p className="text-xs text-[#FAF7F0]/60 font-mono-tabular">
+              <p className="text-xs text-[#A69B8F] font-mono-tabular">
                 {actor.phone || actor.email} · {actor.authProvider.toUpperCase()}
               </p>
             )}
           </div>
 
           {actor ? (
-            <div className="flex gap-1 p-1 rounded-lg bg-[#09090B] border border-white/10">
+            <div className="flex gap-1 p-1 rounded-full bg-[#12100E] border border-[#EAE0D5]/10">
               {(['all', 'upcoming', 'completed', 'cancelled'] as const).map((tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setFilter(tab)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded capitalize cursor-pointer ${
-                    filter === tab ? 'bg-[#D4AF37] text-[#09090B]' : 'text-[#FAF7F0]/70'
+                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-full capitalize cursor-pointer ${
+                    filter === tab ? 'bg-[#C9B294] text-[#161310]' : 'text-[#A69B8F]'
                   }`}
                 >
                   {tab}
@@ -274,7 +274,7 @@ export function CustomerAccountView({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="px-4 py-2 rounded-lg bg-[#D4AF37] text-[#09090B] text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-full bg-[#C9B294] text-[#161310] text-xs font-semibold cursor-pointer"
             >
               Sign In with Mobile OTP / Google
             </button>
@@ -282,13 +282,13 @@ export function CustomerAccountView({
         </div>
 
         {!actor ? (
-          <div className="py-10 text-center text-sm text-[#FAF7F0]/60">
+          <div className="py-10 text-center text-sm text-[#A69B8F]">
             Sign in with your mobile OTP or Google account to view your complete reservation history, upcoming journeys, and refund status.
           </div>
         ) : loading ? (
-          <div className="py-8 text-center text-sm text-[#FAF7F0]/60">Loading your journeys...</div>
+          <div className="py-8 text-center text-sm text-[#A69B8F]">Loading your journeys...</div>
         ) : filteredBookings.length === 0 ? (
-          <div className="py-10 text-center text-sm text-[#FAF7F0]/60">
+          <div className="py-10 text-center text-sm text-[#A69B8F]">
             <Ticket className="w-5 h-5 mx-auto mb-2 opacity-50" />
             No bookings found in this category.
           </div>
@@ -297,20 +297,20 @@ export function CustomerAccountView({
             {filteredBookings.map((t) => (
               <div
                 key={t.booking.id}
-                className="rounded-lg border border-white/10 bg-[#09090B] p-4 flex flex-wrap items-center justify-between gap-4"
+                className="rounded-2xl border border-[#EAE0D5]/10 bg-[#12100E] p-4 flex flex-wrap items-center justify-between gap-4"
               >
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs font-mono-tabular text-[#D4AF37]">
+                  <div className="flex items-center gap-2 text-xs font-mono-tabular text-[#C9B294]">
                     <span>{t.booking.pnr}</span>
                     <span aria-hidden="true">·</span>
                     <span className="uppercase">{t.booking.status}</span>
                     <span aria-hidden="true">·</span>
                     <span>Rs. {t.booking.totalAmount}</span>
                   </div>
-                  <div className="text-base font-semibold text-[#FAF7F0]">
+                  <div className="text-base font-semibold text-[#F4EFEA]">
                     {t.route.origin} → {t.route.destination}
                   </div>
-                  <div className="text-xs text-[#FAF7F0]/65 flex items-center gap-2">
+                  <div className="text-xs text-[#A69B8F] flex items-center gap-2">
                     <Calendar className="w-3.5 h-3.5" />
                     <span className="font-mono-tabular">
                       {t.trip.journeyDate} {t.trip.departureTime}
@@ -323,7 +323,7 @@ export function CustomerAccountView({
                   <button
                     type="button"
                     onClick={() => handleToggleTracking(t)}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-[#D4AF37]/40 text-xs font-semibold text-[#E8C86B] cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-[#C9B294]/40 text-xs font-semibold text-[#C9B294] cursor-pointer"
                   >
                     <Navigation className="w-3.5 h-3.5" />
                     {trackingTicket?.booking.id === t.booking.id ? 'Hide GPS' : 'Track Bus'}
@@ -331,7 +331,7 @@ export function CustomerAccountView({
                   <button
                     type="button"
                     onClick={() => onViewTicket(t)}
-                    className="px-3.5 py-2 rounded-lg border border-white/20 text-xs font-semibold hover:border-[#D4AF37] cursor-pointer"
+                    className="px-3.5 py-2 rounded-full border border-[#EAE0D5]/20 text-xs font-semibold hover:border-[#C9B294] cursor-pointer"
                   >
                     Ticket & QR
                   </button>
@@ -339,7 +339,7 @@ export function CustomerAccountView({
                     <button
                       type="button"
                       onClick={() => handleRequestCancel(t)}
-                      className="px-3.5 py-2 rounded-lg border border-red-500/40 text-xs text-red-300 hover:bg-red-950/50 cursor-pointer"
+                      className="px-3.5 py-2 rounded-full border border-red-500/40 text-xs text-red-300 hover:bg-red-950/50 cursor-pointer"
                     >
                       Cancel
                     </button>

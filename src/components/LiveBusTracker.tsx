@@ -52,24 +52,24 @@ export function LiveBusTracker({ trip, route, bus, stops }: LiveBusTrackerProps)
   return (
     <div
       data-testid="live-bus-tracker"
-      className="gold-bevel-panel rounded-xl border border-[#D4AF37]/35 p-4 sm:p-5 space-y-5"
+      className="gold-bevel-panel rounded-3xl border border-[#C9B294]/25 p-4 sm:p-5 space-y-5"
     >
       {/* Top Status & Coach Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE0D5]/10 pb-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 rounded bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-2.5 py-0.5 font-mono-tabular font-semibold text-[#E8C86B]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C9B294]/15 border border-[#C9B294]/35 px-2.5 py-0.5 font-mono-tabular font-semibold text-[#C9B294]">
               <Navigation className="w-3 h-3" />
               SIMULATED GPS TELEMETRY
             </span>
-            <span className="font-mono-tabular text-[#FAF7F0]/60">
+            <span className="font-mono-tabular text-[#A69B8F]">
               {trip.tripCode} · {bus.registrationNumber}
             </span>
           </div>
-          <h3 className="font-display text-2xl font-bold text-[#FAF7F0]">
+          <h3 className="font-display text-2xl font-bold text-[#F4EFEA]">
             Live Bus Tracking · {route.origin} → {route.destination}
           </h3>
-          <p className="text-xs text-[#FAF7F0]/65">
+          <p className="text-xs text-[#A69B8F]">
             {bus.name} ({bus.coachType}) · Scheduled {trip.journeyDate} {trip.departureTime} –{' '}
             {trip.arrivalTime}
           </p>
@@ -78,10 +78,10 @@ export function LiveBusTracker({ trip, route, bus, stops }: LiveBusTrackerProps)
         <div className="flex items-center gap-2">
           <span
             data-testid="gps-status-badge"
-            className={`px-3 py-1.5 rounded-lg border text-xs font-semibold ${
+            className={`px-3 py-1.5 rounded-full border text-xs font-semibold ${
               snapshot.status === 'En Route' || snapshot.status === 'Approaching Terminal'
                 ? 'border-emerald-400/40 bg-emerald-950/40 text-emerald-300'
-                : 'border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#E8C86B]'
+                : 'border-[#C9B294]/40 bg-[#C9B294]/10 text-[#C9B294]'
             }`}
           >
             {snapshot.status}
@@ -89,9 +89,9 @@ export function LiveBusTracker({ trip, route, bus, stops }: LiveBusTrackerProps)
           <button
             type="button"
             onClick={() => setClockTick(Date.now())}
-            className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/15 bg-[#09090B] text-xs font-medium text-[#FAF7F0] hover:border-[#D4AF37] cursor-pointer"
+            className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#EAE0D5]/15 bg-[#12100E] text-xs font-medium text-[#F4EFEA] hover:border-[#C9B294] cursor-pointer"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <RefreshCw className="w-3.5 h-3.5 text-[#C9B294]" />
             Refresh GPS
           </button>
         </div>
@@ -445,13 +445,13 @@ export function LiveBusTracker({ trip, route, bus, stops }: LiveBusTrackerProps)
       </div>
 
       {/* Route Segment & Mobile-Friendly Simulation Controls */}
-      <div className="rounded-lg border border-white/10 bg-[#09090B] p-4 space-y-3">
+      <div className="rounded-2xl border border-[#EAE0D5]/10 bg-[#12100E] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div>
-            <span className="text-[#FAF7F0]/55">Active Corridor Segment: </span>
-            <span className="font-semibold text-[#FAF7F0]">{snapshot.currentSegment}</span>
+            <span className="text-[#A69B8F]">Active Corridor Segment: </span>
+            <span className="font-semibold text-[#F4EFEA]">{snapshot.currentSegment}</span>
           </div>
-          <span className="font-mono-tabular text-[#D4AF37]">
+          <span className="font-mono-tabular text-[#C9B294]">
             Source:{' '}
             {snapshot.simulatedSource === 'schedule_clock'
               ? 'Live Schedule Clock'
@@ -463,10 +463,10 @@ export function LiveBusTracker({ trip, route, bus, stops }: LiveBusTrackerProps)
           <button
             type="button"
             onClick={() => setOverridePct(null)}
-            className={`min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded text-xs font-semibold cursor-pointer ${
+            className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${
               overridePct === null
-                ? 'bg-[#D4AF37] text-[#09090B]'
-                : 'border border-white/15 text-[#FAF7F0]/75 hover:border-[#D4AF37]'
+                ? 'bg-[#C9B294] text-[#161310]'
+                : 'border border-[#EAE0D5]/12 text-[#A69B8F] hover:border-[#C9B294]'
             }`}
           >
             Schedule Clock
@@ -476,10 +476,10 @@ export function LiveBusTracker({ trip, route, bus, stops }: LiveBusTrackerProps)
               key={pct}
               type="button"
               onClick={() => setOverridePct(pct)}
-              className={`min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded text-xs font-mono-tabular font-semibold cursor-pointer ${
+              className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-mono-tabular font-semibold cursor-pointer ${
                 overridePct === pct
-                  ? 'bg-[#D4AF37] text-[#09090B]'
-                  : 'border border-white/15 text-[#FAF7F0]/75 hover:border-[#D4AF37]'
+                  ? 'bg-[#C9B294] text-[#161310]'
+                  : 'border border-[#EAE0D5]/12 text-[#A69B8F] hover:border-[#C9B294]'
               }`}
             >
               {pct === 0 ? 'Depot 0%' : pct === 100 ? 'Arrived 100%' : `${pct}% En Route`}

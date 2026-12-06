@@ -1336,6 +1336,95 @@ app.post('/api/auth/staff-login', async (req, res) => {
   }
 });
 
+app.post('/api/auth/admin-login', async (req, res) => {
+  try {
+    const identifier = String(req.body?.username || req.body?.email || '')
+      .trim()
+      .toLowerCase();
+    const password = String(req.body?.password || '');
+
+    if (!identifier || !password) {
+      return res.status(400).json({ error: 'Admin username and password are required' });
+    }
+
+    const defaultAdminEmail = (process.env.ADMIN_EMAIL || 'admin@jaygoga.com').toLowerCase();
+    const defaultAdminPassword = process.env.ADMIN_PASSWORD || 'Admin@1234';
+
+    let adminRows = await db
+      .select()
+      .from(staff)
+      .where(and(eq(staff.role, 'admin'), eq(staff.isActive, true)));
+
+    if (adminRows.length === 0) {
+      const [inserted] = await db
+        .insert(staff)
+        .values({
+          counterId: null,
+          staffCode: 'ADM-001',
+          name: 'Jay Goga Admin',
+          phone: '',
+          email: defaultAdminEmail,
+          role: 'admin',
+          passcodeHash: hashSecret(defaultAdminPassword),
+          isActive: true,
+        })
+        .returning();
+      if (inserted) adminRows = [inserted];
+    }
+
+    const adminRow = adminRows.find(
+      (row) =>
+        row.email.toLowerCase() === identifier ||
+        row.staffCode.toLowerCase() === identifier
+    );
+
+    if (!adminRow || !adminRow.passcodeHash || !verifySecret(password, adminRow.passcodeHash)) {
+      return res.status(401).json({ error: 'Invalid admin username or password' });
+    }
+
+    const adminEmail = (adminRow.email || defaultAdminEmail).toLowerCase();
+    const uid = `admin:${adminEmail}`;
+    const [profile] = await db
+      .insert(profiles)
+      .values({
+        uid,
+        email: adminEmail,
+        fullName: adminRow.name || 'Jay Goga Admin',
+        role: 'admin',
+      })
+      .onConflictDoUpdate({
+        target: profiles.uid,
+        set: {
+          email: adminEmail,
+          fullName: adminRow.name || 'Jay Goga Admin',
+          role: 'admin',
+        },
+      })
+      .returning();
+
+    const actor = {
+      uid,
+      profileId: profile?.id ?? adminRow.profileId ?? null,
+      staffId: adminRow.id,
+      counterId: null,
+      email: adminEmail,
+      phone: adminRow.phone || '',
+      fullName: adminRow.name || 'Jay Goga Admin',
+      role: 'admin' as const,
+      authProvider: 'admin_password' as const,
+    };
+
+    await logAudit(actor.uid, actor.email, 'ADMIN_LOGIN', 'staff', String(adminRow.id), {
+      method: 'password',
+    });
+
+    res.json({ token: signSessionToken(actor), actor });
+  } catch (err) {
+    console.error('Admin login error:', err);
+    res.status(500).json({ error: 'Admin sign in failed' });
+  }
+});
+
 app.get('/api/customer/bookings', requireAuth, async (req: AuthRequest, res) => {
   try {
     const actor = req.actor!;
@@ -2424,6 +2513,51 @@ app.put('/api/admin/settings', requireAdmin, async (req: AuthRequest, res) => {
     res.json({ settings: updated });
   } catch (err: unknown) {
     res.status(400).json({ error: err instanceof Error ? err.message : 'Failed to save settings' });
+  }
+});
+
+app.post('/api/admin/change-password', requireAdmin, async (req: AuthRequest, res) => {
+  try {
+    const currentPassword = String(req.body?.currentPassword || '');
+    const newPassword = String(req.body?.newPassword || '');
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({ error: 'New password must be at least 6 characters long' });
+    }
+
+    const adminRows = await db
+      .select()
+      .from(staff)
+      .where(and(eq(staff.role, 'admin'), eq(staff.isActive, true)));
+
+    const targetAdmin =
+      adminRows.find((r) => r.id === req.actor?.staffId) ||
+      adminRows.find((r) => r.email.toLowerCase() === (req.actor?.email || '').toLowerCase()) ||
+      adminRows[0];
+
+    if (!targetAdmin) {
+      return res.status(404).json({ error: 'Administrator record not found' });
+    }
+
+    if (req.actor?.authProvider === 'admin_password') {
+      if (!currentPassword || !verifySecret(currentPassword, targetAdmin.passcodeHash)) {
+        return res.status(401).json({ error: 'Current password is incorrect' });
+      }
+    }
+
+    await db
+      .update(staff)
+      .set({ passcodeHash: hashSecret(newPassword) })
+      .where(eq(staff.id, targetAdmin.id));
+
+    await logAudit(req.actor!.uid, req.actor!.email, 'ADMIN_PASSWORD_RESET', 'staff', String(targetAdmin.id), {
+      email: targetAdmin.email,
+    });
+
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('Admin password change error:', err);
+    res.status(500).json({ error: 'Failed to update admin password' });
   }
 });
 
